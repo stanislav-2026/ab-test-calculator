@@ -1,0 +1,163 @@
+{
+  "percentUnit": "percentage points on 0..100 scale for rates, 3 means 3%",
+  "tolerance": {
+    "absolute": 0.000001,
+    "relative": 1e-9
+  },
+  "cases": [
+    {
+      "id": "AB-01",
+      "input": {
+        "confidence_pct": 95,
+        "mode": "plan",
+        "baseline_pct": 3,
+        "relative_mde_pct": 20,
+        "power_pct": 80,
+        "visitors_per_day": 1000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "expected_pct": 3.6,
+          "n_per_arm": 13914,
+          "n_total": 27828,
+          "days": 28
+        }
+      }
+    },
+    {
+      "id": "AB-02",
+      "input": {
+        "confidence_pct": 95,
+        "mode": "evaluate",
+        "n_a": 14000,
+        "x_a": 420,
+        "n_b": 14000,
+        "x_b": 504
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "a_pct": 3,
+          "b_pct": 3.6,
+          "delta_pp": 0.6,
+          "relative_lift_pct": 20,
+          "p_value": 0.004951785664237415,
+          "ci_low_pp": 0.18158424,
+          "ci_high_pp": 1.01841576,
+          "decision": "b"
+        }
+      }
+    },
+    {
+      "id": "AB-03",
+      "input": {
+        "confidence_pct": 95,
+        "mode": "evaluate",
+        "n_a": 10000,
+        "x_a": 500,
+        "n_b": 10000,
+        "x_b": 500
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "delta_pp": 0,
+          "p_value": 1,
+          "decision": "inconclusive"
+        }
+      }
+    },
+    {
+      "id": "AB-04",
+      "input": {
+        "confidence_pct": 95,
+        "mode": "evaluate",
+        "n_b": 14000,
+        "x_b": 420,
+        "n_a": 14000,
+        "x_a": 504
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "delta_pp": -0.6,
+          "p_value": 0.004951785664237415,
+          "decision": "a"
+        }
+      }
+    },
+    {
+      "id": "AB-05",
+      "input": {
+        "confidence_pct": 95,
+        "mode": "evaluate",
+        "n_a": 20,
+        "x_a": 1,
+        "n_b": 20,
+        "x_b": 3
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "p_value": null,
+          "decision": "insufficient_data"
+        },
+        "warnings": [
+          "SMALL_SAMPLE"
+        ]
+      }
+    },
+    {
+      "id": "AB-06",
+      "input": {
+        "confidence_pct": 95,
+        "mode": "evaluate",
+        "n_a": 100,
+        "x_a": 101,
+        "n_b": 100,
+        "x_b": 20
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_COUNT"
+        }
+      }
+    },
+    {
+      "id": "AB-07",
+      "input": {
+        "confidence_pct": 95,
+        "mode": "plan",
+        "baseline_pct": 3,
+        "relative_mde_pct": 0,
+        "power_pct": 80,
+        "visitors_per_day": 1000
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "OUT_OF_RANGE"
+        }
+      }
+    },
+    {
+      "id": "AB-08",
+      "input": {
+        "confidence_pct": 95,
+        "mode": "plan",
+        "baseline_pct": 80,
+        "relative_mde_pct": 30,
+        "power_pct": 80,
+        "visitors_per_day": 1000
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "OUT_OF_RANGE"
+        }
+      }
+    }
+  ]
+}

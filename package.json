@@ -1,0 +1,41 @@
+{
+  "name": "ab-test-calculator",
+  "version": "1.0.0",
+  "description": "Mode plan: sample size per variant and test duration for a baseline conversion rate and a relative lift. Mode evaluate: difference, two-sided p-value and confidence interval for a finished 50/50 test. Modes are mutually exclusive.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Stanislav Pirogov (https://staspirogov.pro/about/)",
+  "homepage": "https://staspirogov.pro/tools/ab-test-calculator/",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "ab-testing",
+    "sample-size",
+    "statistical-significance",
+    "conversion-rate",
+    "marketing-calculator"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
